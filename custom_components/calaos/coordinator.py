@@ -14,8 +14,6 @@ from .const import DOMAIN, EVENT_DOMAIN, POLL_INTERVAL
 from .entity import CalaosEntity
 from .no_entity import (
     translate_trigger as noentity_translate_trigger,
-)
-from .no_entity import (
     triggers as noentity_triggers,
 )
 
