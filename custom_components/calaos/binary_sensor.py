@@ -7,7 +7,6 @@ from homeassistant.components.binary_sensor import (
 )
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-
 from pycalaos.item import io
 from pycalaos.item.common import Item
 
@@ -16,6 +15,7 @@ from .entity import CalaosEntity, setup_entities
 _LOGGER = logging.getLogger(__name__)
 
 input_as_binary_sensor_re = re.compile("BIN(:[^ ]+)? ")
+
 
 def is_a_binary_sensor(item: io.InputSwitch):
     return input_as_binary_sensor_re.match(item.name)
@@ -46,7 +46,8 @@ class SwitchAsBinarySensor(CalaosEntity, BinarySensorEntity):
         hass: HomeAssistant,
         entry_id: str,
         device_class: str,
-        item: Item, platform
+        item: Item,
+        platform,
     ) -> None:
         _LOGGER.debug("Creating entity for %s", item.name)
         if device_class != "":
@@ -59,6 +60,7 @@ class SwitchAsBinarySensor(CalaosEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool:
         return self.item.state
+
 
 mapping = {
     io.InPlageHoraire: InPlageHoraire,

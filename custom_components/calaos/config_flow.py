@@ -5,7 +5,6 @@ from typing import Any
 from urllib.error import HTTPError
 
 import voluptuous as vol
-
 from homeassistant import config_entries
 from homeassistant.const import (
     CONF_PASSWORD,
@@ -13,8 +12,8 @@ from homeassistant.const import (
     CONF_USERNAME,
 )
 from homeassistant.data_entry_flow import FlowResult
-
 from pycalaos import Client, discover
+from pycalaos.discovery import NoDiscoveryError
 
 from .const import DOMAIN
 
@@ -51,7 +50,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return self.async_show_form(
                     step_id="user", data_schema=conf_schema(discovered_ip)
                 )
-            except pycalaos.discovery.NoDiscoveryError:
+            except NoDiscoveryError:
                 _LOGGER.info("no calaos server discovered")
                 return self.async_show_form(
                     step_id="user", data_schema=conf_schema_no_discovery()
@@ -70,7 +69,6 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         else:
             return self.async_create_entry(title="Calaos", data=info)
 
-        discovered_ip = await self.hass.async_add_executor_job(discover, 1)
         return self.async_show_form(
-            step_id="user", data_schema=conf_schema(discovered_ip), errors=errors
+            step_id="user", data_schema=conf_schema_no_discovery(), errors=errors
         )

@@ -1,0 +1,7 @@
+target-version = "py313"
+
+[lint]
+select = ["E", "F", "W", "I"]
+
+[lint.isort]
+combine-as-imports = true

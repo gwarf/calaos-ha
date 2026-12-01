@@ -2,7 +2,6 @@ import logging
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo, Entity
-
 from pycalaos.item.common import Item
 
 from .const import DOMAIN
@@ -37,7 +36,7 @@ class CalaosEntity:
             manufacturer="Calaos",
             model="Calaos v3",
             suggested_area=self.item.room.name,
-            via_device=(DOMAIN, self.entry_id),
+            via_device_id=self.hass.data[DOMAIN][self.entry_id].server_device_id,
         )
 
 

@@ -1,49 +1,47 @@
 import logging
 
 import voluptuous as vol
-
 from homeassistant.components.binary_sensor import DOMAIN as BINARY_SENSOR_DOMAIN
 from homeassistant.components.binary_sensor.device_trigger import (
-    async_get_triggers as binary_sensor_async_get_triggers,
     async_attach_trigger as binary_sensor_async_attach_trigger,
+    async_get_triggers as binary_sensor_async_get_triggers,
 )
 from homeassistant.components.cover import DOMAIN as COVER_DOMAIN
 from homeassistant.components.cover.device_trigger import (
-    async_get_triggers as cover_async_get_triggers,
     async_attach_trigger as cover_async_attach_trigger,
+    async_get_triggers as cover_async_get_triggers,
 )
 from homeassistant.components.device_automation import DEVICE_TRIGGER_BASE_SCHEMA
 from homeassistant.components.homeassistant.triggers import event as event_trigger
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
 from homeassistant.components.light.device_trigger import (
-    async_get_triggers as light_async_get_triggers,
     async_attach_trigger as light_async_attach_trigger,
+    async_get_triggers as light_async_get_triggers,
 )
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
 from homeassistant.components.sensor.device_trigger import (
-    async_get_triggers as sensor_async_get_triggers,
     async_attach_trigger as sensor_async_attach_trigger,
+    async_get_triggers as sensor_async_get_triggers,
 )
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
 from homeassistant.components.switch.device_trigger import (
-    async_get_triggers as switch_async_get_triggers,
     async_attach_trigger as switch_async_attach_trigger,
+    async_get_triggers as switch_async_get_triggers,
 )
 from homeassistant.const import CONF_DEVICE_ID, CONF_DOMAIN, CONF_TYPE
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant
 from homeassistant.helpers import device_registry
 from homeassistant.helpers.trigger import TriggerActionType, TriggerInfo
 from homeassistant.helpers.typing import ConfigType
-
 from pycalaos.item import common, io
 
+from .binary_sensor import is_a_binary_sensor
 from .const import DOMAIN, EVENT_DOMAIN
 from .no_entity import (
     all_triggers as noentity_all_triggers,
     get_triggers as noentity_get_triggers,
     triggers as noentity_triggers,
 )
-from .binary_sensor import is_a_binary_sensor
 from .switch import is_a_switch
 
 _LOGGER = logging.getLogger(__name__)

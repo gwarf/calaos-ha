@@ -1,11 +1,9 @@
 from homeassistant.components.number import NumberEntity
 from homeassistant.const import Platform
-
-from .entity import CalaosEntity, setup_entities
-
 from pycalaos.item import io
 
-from .const import INTEGER_MIN, INTEGER_MAX
+from .const import INTEGER_MAX, INTEGER_MIN
+from .entity import CalaosEntity, setup_entities
 
 
 class InternalInt(CalaosEntity, NumberEntity):
