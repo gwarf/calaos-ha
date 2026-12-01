@@ -31,6 +31,7 @@ class CalaosCoordinator:
         self.calaos_password = config_entry.data["password"]
         self._entity_by_id = {}
         self._device_id_by_id = {}
+        self.server_device_id = None
         self.stopper = None
         self.client = None
 
@@ -50,13 +51,13 @@ class CalaosCoordinator:
 
     async def declare_noentity_devices(self) -> None:
         dev_registry = device_registry.async_get(self.hass)
-        dev_registry.async_get_or_create(
+        self.server_device_id = dev_registry.async_get_or_create(
             config_entry_id=self.entry_id,
             identifiers={(DOMAIN, self.entry_id)},
             name="Calaos server",
             manufacturer="Calaos",
             model="Calaos v3",
-        )
+        ).id
 
         for itemType in noentity_triggers.keys():
             for item in self.client.items_by_type(itemType):
@@ -73,7 +74,7 @@ class CalaosCoordinator:
             manufacturer="Calaos",
             model="Calaos v3",
             suggested_area=item.room.name,
-            via_device=(DOMAIN, entry_id),
+            via_device_id=self.server_device_id,
         )
         self._device_id_by_id[item.id] = device.id
 
