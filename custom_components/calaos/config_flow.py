@@ -5,7 +5,6 @@ from typing import Any
 from urllib.error import HTTPError
 
 import voluptuous as vol
-
 from homeassistant import config_entries
 from homeassistant.const import (
     CONF_PASSWORD,
@@ -13,7 +12,6 @@ from homeassistant.const import (
     CONF_USERNAME,
 )
 from homeassistant.data_entry_flow import FlowResult
-
 from pycalaos import Client, discover
 from pycalaos.discovery import NoDiscoveryError
 

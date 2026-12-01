@@ -5,13 +5,13 @@ from homeassistant.components.cover import (
     CoverEntityFeature,
 )
 from homeassistant.const import Platform
-
 from pycalaos.item import io
 
 from .entity import CalaosEntity, setup_entities
 
 # For Calaos, 0 is "open" and 100 is "closed"
 # For HA, 0 is "closed" and 100 is "open"
+
 
 class OutputShutterSmart(CalaosEntity, CoverEntity):
     _attr_device_class = CoverDeviceClass.SHUTTER

@@ -2,7 +2,6 @@ import logging
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo, Entity
-
 from pycalaos.item.common import Item
 
 from .const import DOMAIN

@@ -4,11 +4,10 @@ from homeassistant.components.switch import SwitchDeviceClass, SwitchEntity
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import Entity
+from pycalaos.item import io
 
 from .const import DOMAIN
 from .entity import CalaosEntity, setup_entities
-
-from pycalaos.item import io
 
 _LOGGER = logging.getLogger(__name__)
 

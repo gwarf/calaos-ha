@@ -1,6 +1,5 @@
 from homeassistant.components.text import TextEntity
 from homeassistant.const import Platform
-
 from pycalaos.item import io
 
 from .entity import CalaosEntity, setup_entities

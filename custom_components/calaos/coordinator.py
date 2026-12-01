@@ -7,7 +7,6 @@ from homeassistant.const import CONF_DEVICE_ID, CONF_TYPE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry
 from homeassistant.helpers.event import async_track_time_interval
-
 from pycalaos import Client
 from pycalaos.item.common import Item
 
@@ -15,6 +14,8 @@ from .const import DOMAIN, EVENT_DOMAIN, POLL_INTERVAL
 from .entity import CalaosEntity
 from .no_entity import (
     translate_trigger as noentity_translate_trigger,
+)
+from .no_entity import (
     triggers as noentity_triggers,
 )
 

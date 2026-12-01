@@ -1,7 +1,6 @@
 import logging
 
 from homeassistant.const import CONF_DEVICE_ID, CONF_DOMAIN, CONF_PLATFORM, CONF_TYPE
-
 from pycalaos.item import io
 
 from .const import DOMAIN

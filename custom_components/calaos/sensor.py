@@ -1,6 +1,5 @@
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.const import Platform
-
 from pycalaos.item import common, io
 
 from .entity import CalaosEntity, setup_entities
