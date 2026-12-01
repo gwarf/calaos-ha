@@ -18,5 +18,5 @@ jobs:
         with:
           category: integration
           comment: false
-          # A fork with issues off, no topics and no entry in home-assistant/brands.
-          ignore: brands issues topics
+          # A fork with issues off and no topics.
+          ignore: issues topics
