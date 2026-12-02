@@ -11,7 +11,7 @@
 	"iot_class": "local_polling",
 	"issue_tracker": "https://github.com/willoma/calaos-ha/issues",
 	"requirements": [
-		"pycalaos @ git+https://github.com/gwarf/pycalaos@4bcf402662190672f8aac30db2f0f76731c19766"
+		"pycalaos@git+https://github.com/gwarf/pycalaos@4bcf402662190672f8aac30db2f0f76731c19766"
 	],
 	"version": "0.3.4"
 }
