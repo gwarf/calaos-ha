@@ -99,6 +99,10 @@ class CalaosCoordinator:
                 _LOGGER.error(f"unknown error before polling: {ex}")
                 self.client = None
                 return
+            # The new client loads current states without emitting events, so
+            # a change made while Calaos was unreachable needs this refresh.
+            for entity in self._entity_by_id.values():
+                entity.async_schedule_update_ha_state()
         try:
             events = await self.hass.async_add_executor_job(self.client.poll)
         except (RemoteDisconnected, URLError) as ex:
