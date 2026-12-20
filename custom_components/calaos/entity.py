@@ -20,10 +20,19 @@ class CalaosEntity:
         self, hass: HomeAssistant, entry_id: str, item: Item, platform
     ) -> None:
         self.entry_id = entry_id
-        self.item = item
+        self._item = item
         self.hass = hass
         self._attr_unique_id = f"{DOMAIN}_{self.item.id}"
         self.entity_id = f"{platform}.{self.unique_id}"
+
+    @property
+    def item(self) -> Item:
+        # A reconnect builds a new client with new items; following it keeps
+        # the state live instead of frozen at the old client's last value.
+        client = self.hass.data[DOMAIN][self.entry_id].client
+        if client is not None and self._item.id in client.items:
+            self._item = client.items[self._item.id]
+        return self._item
 
     async def async_added_to_hass(self) -> None:
         self.async_write_ha_state()

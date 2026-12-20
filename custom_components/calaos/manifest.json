@@ -13,5 +13,5 @@
 	"requirements": [
 		"pycalaos@git+https://github.com/gwarf/pycalaos@4bcf402662190672f8aac30db2f0f76731c19766"
 	],
-	"version": "0.3.4"
+	"version": "0.3.5"
 }
